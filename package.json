@@ -1,0 +1,23 @@
+{
+  "name": "nutri-app",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "lint-staged": "lint-staged"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.2",
+    "@commitlint/config-conventional": "^21.2.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2"
+  },
+  "lint-staged": {
+    "mobile/**/*.{js,jsx,ts,tsx}": [
+      "npm --prefix mobile exec -- eslint --fix --no-error-on-unmatched-pattern",
+      "npm --prefix mobile exec -- prettier --write"
+    ],
+    "mobile/**/*.{json,md}": [
+      "npm --prefix mobile exec -- prettier --write"
+    ]
+  }
+}

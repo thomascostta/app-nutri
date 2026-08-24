@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Nutritionist {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  patients     Patient[]
+}
+
+enum Gender {
+  F
+  M
+}
+
+model Patient {
+  id              String       @id @default(uuid())
+  nutritionistId  String
+  nutritionist    Nutritionist @relation(fields: [nutritionistId], references: [id], onDelete: Cascade)
+  name            String
+  email           String?
+  birthDate       DateTime?    @db.Date
+  gender          Gender
+  avatarUrl       String?
+  favorite        Boolean      @default(false)
+  notes           String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  biomarkers      Biomarker[]
+
+  @@index([nutritionistId])
+}
+
+model Biomarker {
+  id            String   @id @default(uuid())
+  patientId     String
+  patient       Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  name          String
+  value         Float
+  unit          String
+  referenceMin  Float?
+  referenceMax  Float?
+  measuredAt    DateTime
+  createdAt     DateTime @default(now())
+
+  @@index([patientId])
+}

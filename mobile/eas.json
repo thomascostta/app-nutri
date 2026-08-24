@@ -1,0 +1,57 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_BRAND": "nutricare"
+      }
+    },
+    "development-vitalife": {
+      "extends": "development",
+      "env": {
+        "EXPO_PUBLIC_BRAND": "vitalife"
+      }
+    },
+    "nutricare": {
+      "channel": "nutricare",
+      "env": {
+        "EXPO_PUBLIC_BRAND": "nutricare"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
+    "vitalife": {
+      "channel": "vitalife",
+      "env": {
+        "EXPO_PUBLIC_BRAND": "vitalife"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
+    "preview-nutricare": {
+      "extends": "nutricare",
+      "distribution": "internal"
+    },
+    "preview-vitalife": {
+      "extends": "vitalife",
+      "distribution": "internal"
+    }
+  },
+  "submit": {
+    "nutricare": {},
+    "vitalife": {}
+  }
+}

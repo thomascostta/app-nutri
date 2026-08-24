@@ -1,0 +1,1 @@
+export { useBiometricUnlock } from './useBiometricUnlock';

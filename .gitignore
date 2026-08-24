@@ -1,0 +1,54 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+*.swp
+*.swo
+*~
+
+# Env — never commit secrets (keep *.example tracked)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Logs / debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependencies & build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Prisma (generated client lives in node_modules)
+api/prisma/*.db
+api/prisma/*.db-journal
+
+# Expo / React Native
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/expo-env.d.ts
+mobile/.kotlin/
+mobile/.metro-health-check*
+mobile/*.orig.*
+mobile/*.jks
+mobile/*.p8
+mobile/*.p12
+mobile/*.key
+mobile/*.mobileprovision
+mobile/*.pem
+mobile/ios/
+mobile/android/
+
+# EAS / store credentials
+mobile/credentials.json
+mobile/google-services.json
+mobile/GoogleService-Info.plist
